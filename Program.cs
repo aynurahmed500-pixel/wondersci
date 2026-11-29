@@ -561,8 +561,12 @@ app.MapPost("/api/newsletter/send", async (NewsletterBroadcastRequest req) =>
             email TEXT NOT NULL UNIQUE,
             subscribed_at TEXT DEFAULT CURRENT_TIMESTAMP
         );";
-    await setup.ExecuteNonQueryAsync();
+           
 
+    await setup.ExecuteNonQueryAsync();
+ var seedSub = connection.CreateCommand();
+    seedSub.CommandText = "INSERT OR IGNORE INTO subscribers (email) VALUES ('aynurahmed957@gmail.com');";
+    await seedSub.ExecuteNonQueryAsync();
     var cmd = new SqliteCommand("SELECT email FROM subscribers;", connection);
     using var reader = await cmd.ExecuteReaderAsync();
 
