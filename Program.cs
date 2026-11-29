@@ -406,13 +406,36 @@ app.MapPost("/api/pricing/calculate", (List<WonderSci.Core.CartLineItem> items, 
     return Results.Ok(result);
 });
 
+// Помощна функция за изпращане на имейли през Brevo API (работи без ограничения в Render)
+static async Task SendEmailViaBrevoAsync(string toEmail, string subject, string textContent)
+{
+    string apiKey = Environment.GetEnvironmentVariable("BREVO_API_KEY") ?? "";
+    if (string.IsNullOrWhiteSpace(apiKey)) return;
+
+    string senderEmail = "aynurahmed957@gmail.com";
+
+    using var http = new HttpClient();
+    http.DefaultRequestHeaders.Add("api-key", apiKey);
+
+    var payload = new
+    {
+        sender = new { name = "WonderSci", email = senderEmail },
+        to = new[] { new { email = toEmail } },
+        subject = subject,
+        textContent = textContent
+    };
+
+    var json = System.Text.Json.JsonSerializer.Serialize(payload);
+    var content = new StringContent(json, System.Text.Encoding.UTF8, "application/json");
+    await http.PostAsync("https://brevo.com", content);
+}
+
 // Контактна форма - запис в базата данни + директно изпращане на имейл
 app.MapPost("/api/contact", async (ContactMessageRequest msg) =>
 {
     if (string.IsNullOrWhiteSpace(msg.Name) || string.IsNullOrWhiteSpace(msg.Email) || string.IsNullOrWhiteSpace(msg.Message))
         return Results.BadRequest(new { message = "Моля, попълнете всички полета." });
 
-    // 1. Запис в SQLite базата данни
     using var connection = new SqliteConnection(connectionString);
     await connection.OpenAsync();
     var setup = connection.CreateCommand();
@@ -433,24 +456,13 @@ app.MapPost("/api/contact", async (ContactMessageRequest msg) =>
     cmd.Parameters.AddWithValue("$text", msg.Message.Trim());
     await cmd.ExecuteNonQueryAsync();
 
-    // 2. Изпращане на имейл до теб
     try
     {
-        string myEmail = "aynurahmed957@gmail.com";
-        string appPassword = "negs mglm ivgt houv";
-
-        using var smtp = new System.Net.Mail.SmtpClient("smtp" + ".gmail.com", 587)
-        {
-            Credentials = new System.Net.NetworkCredential(myEmail, appPassword),
-            EnableSsl = true
-        };
-
-        var mail = new System.Net.Mail.MailMessage(myEmail, myEmail)
-        {
-            Subject = $"Ново съобщение от WonderSci: {msg.Name}",
-            Body = $"Име: {msg.Name}\nИмейл за отговор: {msg.Email}\n\nСъобщение:\n{msg.Message}"
-        };
-        await smtp.SendMailAsync(mail);
+        await SendEmailViaBrevoAsync(
+            "aynurahmed957@gmail.com",
+            $"Ново съобщение от WonderSci: {msg.Name}",
+            $"Име: {msg.Name}\nИмейл за отговор: {msg.Email}\n\nСъобщение:\n{msg.Message}"
+        );
     }
     catch
     {
@@ -480,7 +492,8 @@ app.MapGet("/api/contact", async () =>
     var list = new List<object>();
     while (await reader.ReadAsync())
     {
-        list.Add(new {
+        list.Add(new
+        {
             id = reader.GetInt32(0),
             name = reader.GetString(1),
             email = reader.GetString(2),
@@ -520,24 +533,13 @@ app.MapPost("/api/newsletter/subscribe", async (NewsletterSubRequest req) =>
         return Results.BadRequest(new { message = "Този имейл вече е абониран за бюлетина!" });
     }
 
-    // Изпращане на приветстващ имейл
     try
     {
-        string myEmail = "aynurahmed957@gmail.com";
-        string appPassword = "negs mglm ivgt houv";
-
-        using var smtp = new System.Net.Mail.SmtpClient("smtp" + ".gmail.com", 587)
-        {
-            Credentials = new System.Net.NetworkCredential(myEmail, appPassword),
-            EnableSsl = true
-        };
-
-        var mail = new System.Net.Mail.MailMessage(myEmail, req.Email.Trim())
-        {
-            Subject = "Добре дошъл в научния бюлетин на WonderSci! 🧪",
-            Body = "Здравей!\n\nБлагодарим ти, че се абонира за бюлетина на WonderSci.\nОчаквай интересни научни факти, идеи за домашни експерименти и специални промо кодове (като SCIENCE20 за 20% отстъпка)!\n\nПоздрави,\nЕкипът на WonderSci"
-        };
-        await smtp.SendMailAsync(mail);
+        await SendEmailViaBrevoAsync(
+            req.Email.Trim(),
+            "Добре дошъл в научния бюлетин на WonderSci! 🧪",
+            "Здравей!\n\nБлагодарим ти, че се абонира за бюлетина на WonderSci.\nОчаквай интересни научни факти, идеи за домашни експерименти и специални промо кодове (като SCIENCE20 за 20% отстъпка)!\n\nПоздрави,\nЕкипът на WonderSci"
+        );
     }
     catch { }
 
@@ -564,26 +566,12 @@ app.MapPost("/api/newsletter/send", async (NewsletterBroadcastRequest req) =>
     if (emails.Count == 0)
         return Results.BadRequest(new { message = "Все още няма записани абонати." });
 
-    string myEmail = "aynurahmed957@gmail.com";
-    string appPassword = "negs mglm ivgt houv";
-
-    using var smtp = new System.Net.Mail.SmtpClient("smtp" + ".gmail.com", 587)
-    {
-        Credentials = new System.Net.NetworkCredential(myEmail, appPassword),
-        EnableSsl = true
-    };
-
     int sentCount = 0;
     foreach (var subscriberEmail in emails)
     {
         try
         {
-            var mail = new System.Net.Mail.MailMessage(myEmail, subscriberEmail)
-            {
-                Subject = req.Subject,
-                Body = req.Content
-            };
-            await smtp.SendMailAsync(mail);
+            await SendEmailViaBrevoAsync(subscriberEmail, req.Subject, req.Content);
             sentCount++;
         }
         catch { }
@@ -591,7 +579,6 @@ app.MapPost("/api/newsletter/send", async (NewsletterBroadcastRequest req) =>
 
     return Results.Ok(new { message = $"Бюлетинът беше изпратен успешно до {sentCount} абонати!" });
 });
-
 
 app.Run();
 
