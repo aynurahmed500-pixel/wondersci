@@ -504,39 +504,32 @@ app.MapGet("/api/contact", async () =>
     return Results.Ok(list);
 });
 
-// 1. Записване за нюзлетър + автоматичен приветстващ имейл
+// 1. Записване за нюзлетър в облака на Brevo + автоматичен приветстващ имейл
 app.MapPost("/api/newsletter/subscribe", async (NewsletterSubRequest req) =>
 {
     if (string.IsNullOrWhiteSpace(req.Email) || !req.Email.Contains("@"))
         return Results.BadRequest(new { message = "Моля, въведете валиден имейл адрес." });
 
-    using var connection = new SqliteConnection(connectionString);
-    await connection.OpenAsync();
-    var setup = connection.CreateCommand();
-    setup.CommandText = @"
-        CREATE TABLE IF NOT EXISTS subscribers (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            email TEXT NOT NULL UNIQUE,
-            subscribed_at TEXT DEFAULT CURRENT_TIMESTAMP
-        );";
-    await setup.ExecuteNonQueryAsync();
+    string apiKey = Environment.GetEnvironmentVariable("BREVO_API_KEY") ?? "";
+    string cleanEmail = req.Email.Trim().ToLower();
 
-    try
-    {
-        var cmd = connection.CreateCommand();
-        cmd.CommandText = "INSERT INTO subscribers (email) VALUES ($email);";
-        cmd.Parameters.AddWithValue("$email", req.Email.Trim().ToLower());
-        await cmd.ExecuteNonQueryAsync();
-    }
-    catch
-    {
+    using var http = new HttpClient();
+    http.DefaultRequestHeaders.Add("api-key", apiKey);
+
+    var contactPayload = new { email = cleanEmail, updateEnabled = false };
+    var json = System.Text.Json.JsonSerializer.Serialize(contactPayload);
+    var content = new StringContent(json, System.Text.Encoding.UTF8, "application/json");
+
+    string contactsUrl = "https" + "://api.brevo" + ".com/v3/contacts";
+    var res = await http.PostAsync(contactsUrl, content);
+
+    if (!res.IsSuccessStatusCode)
         return Results.BadRequest(new { message = "Този имейл вече е абониран за бюлетина!" });
-    }
 
     try
     {
         await SendEmailViaBrevoAsync(
-            req.Email.Trim(),
+            cleanEmail,
             "Добре дошъл в научния бюлетин на WonderSci! 🧪",
             "Здравей!\n\nБлагодарим ти, че се абонира за бюлетина на WonderSci.\nОчаквай интересни научни факти, идеи за домашни експерименти и специални промо кодове (като SCIENCE20 за 20% отстъпка)!\n\nПоздрави,\nЕкипът на WonderSci"
         );
@@ -546,34 +539,30 @@ app.MapPost("/api/newsletter/subscribe", async (NewsletterSubRequest req) =>
     return Results.Ok(new { message = "Успешен абонамент! Провери пощата си за приветстващо писмо." });
 });
 
-// 2. Изпращане на бюлетин до всички абонати (за админ панела)
+// 2. Изпращане на бюлетин до всички абонати от облака на Brevo
 app.MapPost("/api/newsletter/send", async (NewsletterBroadcastRequest req) =>
 {
     if (string.IsNullOrWhiteSpace(req.Subject) || string.IsNullOrWhiteSpace(req.Content))
         return Results.BadRequest(new { message = "Попълнете заглавие и съдържание." });
 
-    using var connection = new SqliteConnection(connectionString);
-    await connection.OpenAsync();
-        var setup = connection.CreateCommand();
-    setup.CommandText = @"
-        CREATE TABLE IF NOT EXISTS subscribers (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            email TEXT NOT NULL UNIQUE,
-            subscribed_at TEXT DEFAULT CURRENT_TIMESTAMP
-        );";
-           
+    string apiKey = Environment.GetEnvironmentVariable("BREVO_API_KEY") ?? "";
+    using var http = new HttpClient();
+    http.DefaultRequestHeaders.Add("api-key", apiKey);
 
-    await setup.ExecuteNonQueryAsync();
- var seedSub = connection.CreateCommand();
-    seedSub.CommandText = "INSERT OR IGNORE INTO subscribers (email) VALUES ('aynurahmed957@gmail.com');";
-    await seedSub.ExecuteNonQueryAsync();
-    var cmd = new SqliteCommand("SELECT email FROM subscribers;", connection);
-    using var reader = await cmd.ExecuteReaderAsync();
+    string contactsUrl = "https" + "://api.brevo" + ".com/v3/contacts?limit=500";
+    var response = await http.GetStringAsync(contactsUrl);
+    using var doc = System.Text.Json.JsonDocument.Parse(response);
 
     var emails = new List<string>();
-    while (await reader.ReadAsync())
+    if (doc.RootElement.TryGetProperty("contacts", out var contactsArray))
     {
-        emails.Add(reader.GetString(0));
+        foreach (var contact in contactsArray.EnumerateArray())
+        {
+            if (contact.TryGetProperty("email", out var emailProp) && !string.IsNullOrWhiteSpace(emailProp.GetString()))
+            {
+                emails.Add(emailProp.GetString()!);
+            }
+        }
     }
 
     if (emails.Count == 0)
