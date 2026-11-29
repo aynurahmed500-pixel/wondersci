@@ -139,8 +139,30 @@
                     <hr>
                     <h3>Продукти в каталога</h3>
                     <div id="adminProductsList"></div>
+<hr>
+<h3>Бюлетин и промо известия (1 клик)</h3>
+<p class="settings-description">Избери готов шаблон или напиши съобщение и го изпрати до всички абонирани клиенти.</p>
+<div class="form-actions" style="flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+    <button type="button" class="cancel-button" onclick="fillNewsletterTemplate('promo')">🏷️ Промо код 20%</button>
+    <button type="button" class="cancel-button" onclick="fillNewsletterTemplate('newkit')">🧪 Нов комплект</button>
+    <button type="button" class="cancel-button" onclick="fillNewsletterTemplate('shipping')">🚚 Безплатна доставка</button>
+</div>
+<form id="newsletterBroadcastForm" class="form-grid">
+    <div class="form-field full-width">
+        <label for="nlSubject">Заглавие на имейла *</label>
+        <input type="text" id="nlSubject" required placeholder="Напр. Специална отстъпка в WonderSci!">
+    </div>
+    <div class="form-field full-width">
+        <label for="nlContent">Текст на съобщението *</label>
+        <textarea id="nlContent" rows="4" required placeholder="Съдържание на имейла..." style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1; font-family: inherit;"></textarea>
+    </div>
+    <div class="form-field full-width">
+        <button type="submit" id="nlSendBtn" class="save-button">Изпрати на всички абонати</button>
+    </div>
+</form>
+<p id="nlBroadcastStatus" class="status-message" role="status"></p>
 
-                    <hr>
+                     <hr>
                     <h3>Поръчки от клиенти</h3>
                     <div id="adminOrdersList"></div>
                 </section>

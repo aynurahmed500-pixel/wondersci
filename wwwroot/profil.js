@@ -335,3 +335,60 @@ async function resetPasswordFlow() {
         alert("Грешка при връзка със сървъра.");
     }
 }
+
+function fillNewsletterTemplate(type) {
+    const subjectInput = document.getElementById("nlSubject");
+    const contentInput = document.getElementById("nlContent");
+    if (!subjectInput || !contentInput) return;
+
+    const templates = {
+        promo: {
+            subject: "🧪 Специална отстъпка 20% в WonderSci!",
+            content: "Здравей, млади откривателю!\n\nСамо тази седмица използвай промо код SCIENCE20 при поръчка в WonderSci и вземи 20% отстъпка на всички научни комплекти!\n\nРазгледай каталога ни на https://onrender.com\n\nПоздрави,\nЕкипът на WonderSci"
+        },
+        newkit: {
+            subject: "🚀 Нов научен комплект в каталога на WonderSci!",
+            content: "Здравей!\n\nДобавихме нови вълнуващи експерименти по химия и физика в магазина на WonderSci. Влез в сайта, разгледай новите ни предложения и тествай знанията си в секция Игри!\n\nПоздрави,\nЕкипът на WonderSci"
+        },
+        shipping: {
+            subject: "🚚 Безплатна доставка за всички поръчки над 50 лв.!",
+            content: "Здравей!\n\nДобра новина — всички поръчки в WonderSci на стойност над 50 лв. получават напълно безплатна доставка!\n\nПоръчай любимия си научен комплект още днес на https://onrender.com\n\nПоздрави,\nЕкипът на WonderSci"
+        }
+    };
+
+    if (templates[type]) {
+        subjectInput.value = templates[type].subject;
+        contentInput.value = templates[type].content;
+    }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    const broadcastForm = document.getElementById("newsletterBroadcastForm");
+    if (!broadcastForm) return;
+
+    broadcastForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const status = document.getElementById("nlBroadcastStatus");
+        const btn = document.getElementById("nlSendBtn");
+        const subject = document.getElementById("nlSubject").value.trim();
+        const content = document.getElementById("nlContent").value.trim();
+
+        btn.disabled = true;
+        status.textContent = "Изпращане до всички абонати...";
+
+        try {
+            const res = await fetch("/api/newsletter/send", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ subject, content })
+            });
+            const data = await res.json();
+            status.textContent = res.ok ? "✓ " + data.message : data.message;
+            if (res.ok) broadcastForm.reset();
+        } catch {
+            status.textContent = "Грешка при връзка със сървъра.";
+        } finally {
+            btn.disabled = false;
+        }
+    });
+});
