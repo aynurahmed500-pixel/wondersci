@@ -412,7 +412,7 @@ static async Task SendEmailViaBrevoAsync(string toEmail, string subject, string 
     string apiKey = Environment.GetEnvironmentVariable("BREVO_API_KEY") ?? "";
     if (string.IsNullOrWhiteSpace(apiKey)) return;
 
-    string senderEmail = "aynurahmed957@gmail.com";
+    string senderEmail = "wondersci.store@gmail.com";
 
     using var http = new HttpClient();
     http.DefaultRequestHeaders.Add("api-key", apiKey);
@@ -459,7 +459,7 @@ app.MapPost("/api/contact", async (ContactMessageRequest msg) =>
     try
     {
         await SendEmailViaBrevoAsync(
-            "aynurahmed957@gmail.com",
+            "wondersci.store@gmail.com",
             $"Ново съобщение от WonderSci: {msg.Name}",
             $"Име: {msg.Name}\nИмейл за отговор: {msg.Email}\n\nСъобщение:\n{msg.Message}"
         );
