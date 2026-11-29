@@ -427,7 +427,7 @@ static async Task SendEmailViaBrevoAsync(string toEmail, string subject, string 
 
     var json = System.Text.Json.JsonSerializer.Serialize(payload);
     var content = new StringContent(json, System.Text.Encoding.UTF8, "application/json");
-   await http.PostAsync("https://api." + "://brevo.com", content);
+   await http.PostAsync("https" + "://api.brevo" + ".com/v3/smtp/email", content);
 }
 
 // Контактна форма - запис в базата данни + директно изпращане на имейл
