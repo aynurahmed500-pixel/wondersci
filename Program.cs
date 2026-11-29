@@ -554,6 +554,15 @@ app.MapPost("/api/newsletter/send", async (NewsletterBroadcastRequest req) =>
 
     using var connection = new SqliteConnection(connectionString);
     await connection.OpenAsync();
+        var setup = connection.CreateCommand();
+    setup.CommandText = @"
+        CREATE TABLE IF NOT EXISTS subscribers (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            email TEXT NOT NULL UNIQUE,
+            subscribed_at TEXT DEFAULT CURRENT_TIMESTAMP
+        );";
+    await setup.ExecuteNonQueryAsync();
+
     var cmd = new SqliteCommand("SELECT email FROM subscribers;", connection);
     using var reader = await cmd.ExecuteReaderAsync();
 
