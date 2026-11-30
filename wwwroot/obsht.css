@@ -1,16 +1,23 @@
-img{
-  width:100%;
-  height:auto;
-  display:block;
+* {
+  box-sizing: border-box;
 }
 
-body, nav,header {
+img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body, nav, header {
   background: white;
   font-family: "Times New Roman", Times, serif;
-}
-
-body {
-  margin:0;
 }
 
 nav {
@@ -24,54 +31,52 @@ nav {
    HERO
 ======================= */
 @media (max-width: 599px) {
-.hero {
-  height: 360px;
-  width: 100%;
-  background-image: url(https://i.imgur.com/pfViavJ.png);
-  background-size: cover;
-  background-position: center;
-  position:relative;
-  border: 1px solid black;
-  margin-top:60px;
-}
-}
-
-
-@media (min-width: 600px) {
   .hero {
-    background-image: url(https://i.imgur.com/SbQWOQu.png);
+    height: 360px;
+    width: 100%;
+    background-image: url(https://imgur.com);
+    background-size: cover;
     background-position: center;
-    background-size:cover;
-    height: 300px;
-    width:100%;
-    position:relative;
+    position: relative;
     border: 1px solid black;
-    z-index:1;
+    margin-top: 50px;
   }
 }
 
+@media (min-width: 600px) {
+  .hero {
+    background-image: url(https://imgur.com);
+    background-position: center;
+    background-size: cover;
+    height: 300px;
+    width: 100%;
+    position: relative;
+    border: 1px solid black;
+    z-index: 1;
+  }
+}
 
 /* =======================
    TOP BAR (mobile only)
 ======================= */
 @media (max-width: 599px) {
-  
- nav {
+  nav {
     display: flex;
     flex-direction: column;
   }
+
   .top-bar {
     position: fixed;
     top: 0;
     left: 0;
-
     width: 100%;
     height: 50px;
-
+    padding: 0 8px;
+    gap: 6px;
     background: white;
-
     display: flex;
     align-items: center;
+    justify-content: space-between;
     border-bottom: 1px solid black;
     z-index: 2000;
     order: 1;
@@ -79,11 +84,11 @@ nav {
 
   .menu-icon {
     position: relative;
-    position: center;
-    flex:1;
-    font-size: 28px;
+    flex: none;
+    width: 32px;
+    font-size: 26px;
+    text-align: center;
     cursor: pointer;
-
     z-index: 2100;
   }
 
@@ -91,19 +96,13 @@ nav {
     position: fixed;
     top: 50px;
     left: 0;
-
     width: 250px;
-
     display: flex;
     flex-direction: column;
-
     background: white;
-
     max-height: 0;
     overflow: hidden;
-
     transition: max-height 0.3s ease;
-
     z-index: 1500;
     order: 2;
   }
@@ -115,20 +114,47 @@ nav {
   .menu a {
     padding: 12px 20px;
     text-align: left;
-
     color: black;
     text-decoration: none;
-
     border-bottom: 1px solid #ddd;
+  }
+
+  .top-bar a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+  }
+
+  .lyubimi,
+  .pazaruvane,
+  .profil {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    position: relative;
+  }
+
+  .heart,
+  .kolichka,
+  .profil-snimka {
+    height: 24px;
+    width: 24px;
+    object-fit: contain;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
   }
 }
 
 /* =======================
    DESKTOP MENU (UNCHANGED)
 ======================= */
-
-
 @media (min-width: 600px) {
+  body {
+    padding: 0 10px;
+  }
 
   nav {
     display: flex;
@@ -138,20 +164,14 @@ nav {
 
   .menu {
     max-height: none;
-
     display: flex;
     flex-direction: row;
     justify-content: center;
     align-items: center;
-
     gap: 8px;
-
     background: white;
-
     width: auto;
-
     padding: 8px 15px;
-
     flex-wrap: nowrap;
     order: 1;
   }
@@ -159,13 +179,9 @@ nav {
   .menu a {
     color: black;
     text-decoration: none;
-
-    font-size: clamp(26px,1.5vw,34px);
-
+    font-size: clamp(26px, 1.5vw, 34px);
     padding: 10px 12px;
-
     white-space: nowrap;
-
     display: block;
   }
 
@@ -189,230 +205,37 @@ nav {
     position: relative;
   }
 
+  .heart {
+    height: 33px;
+    width: auto;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .kolichka {
+    height: 28px;
+    width: auto;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .profil-snimka {
+    height: 34px;
+    width: auto;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
 }
 
 /* =======================
-   FOOTER
+   SEARCH BOX
 ======================= */
-@media (max-width: 599px){
-.dolu{
-  background-image:url("https://i.imgur.com/TA4cMCV.png");
-  height:250px;
-  width:100%;
-  margin-top:100px;
-  background-size:cover;
-  background-position:center;
-  position:relative;
-  border: 1px solid black;
-}
-
-footer {
-line-height: 1;
-font-size: clamp(15px, 2vw, 30px);
-}
-  
-}
-
-@media (min-width: 600px) {
-.dolu{
- background-image:url("https://i.imgur.com/HV7RKUv.png");
-  height:340px;
-  width:100%;
-  margin-top:100px;
-
-  background-size:cover;
-  background-position:center;
-  position:relative;
-  border: 1px solid black;
-
-}
-
-footer {
-line-height: 1;
-font-size: clamp(1px, 2vw, 30px);
-}
-  
-}
-
-
-
-
-.dolu2 {
-position: absolute;
-top: 50%;
-left: 50%;
-transform:translate(-50%,-50%);
-width: 100%;
-}
-
-@media (max-width: 599px){
-
-.centriran {
-text-align: center;
-}
-
-.dopulnitelno {
-padding-left: 25px;
-}
-
-#WonderSci {
-margin-bottom: 25px;
-font-style: italic;
-font-weight: bold;
-}
-
-#© {
-
-}
-
-.maluk {
-font-size: 10px;
-}
-}
-
-* {
-  box-sizing: border-box;
-}
-
-@media (min-width: 600px){
-.centriran {
-text-align: center;
-}
-.dopulnitelno {
-padding-left: 90px;
-font-size: 20px;
-}
-  
-#WonderSci {
-
-padding-top: 15px;
-margin-bottom: 25px;
-font-style: italic;
-font-weight: bold;
-}
-#© {
-
-}
-.maluk {
-font-size: 15px;
-}
-}
-  
-body {
-  margin: 0;
-  padding: 0 10px;
-}
-
-
-
-.top-bar {
-  display: flex;
-  align-items: center;
-}
-  
-.search-box {
-  flex: 6;
-  position: relative;
-}
-.lyubimi {
-  flex: 1;
-  position: relative;
-  font-size: 28px;
-}
-.pazaruvane {
-position: relative;
-flex: 1;
-  }
-.profil {
-position: relative;
-flex: 1;
-}
-.kolichka {
-height: 28px;
-position: absolute;
-top: 50%;
-left: 50%;
-transform:translate(-50%,-50%);
-}
-
-.profil-snimka {
-height: 33px;
-width: auto;
-position: absolute;
-top: 50%;
-left: 50%;
-transform:translate(-50%,-50%);
-}
-
-.fade-in {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.8s ease, transform 0.8s ease;
-}
-
-.fade-in.show {
-    opacity: 1;
-    transform: translateY(0);
-} 
-
-@media (min-width:600px) {
-.top-bar {
-  display: flex;
-  align-items: center;
-}
-  
-.search-box {
-  flex: 6;
-  position: relative;
-}
-.lyubimi {
-  flex: 1;
-  position: relative;
-  font-size: clamp(26px,10vw,34px);
-}
-.pazaruvane {
-position: relative;
-flex: 1;
-  }
-.profil {
-position: relative;
-flex: 1;
-}
-.kolichka {
-height: 28px;
-position: absolute;
-top: 50%;
-left: 50%;
-transform:translate(-50%,-50%);
-}
-
-.profil-snimka {
-height: 34px;
-width: auto;
-position: absolute;
-top: 50%;
-left: 50%;
-transform:translate(-50%,-50%);
-}
-
-.fade-in {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.8s ease, transform 0.8s ease;
-}
-
-.fade-in.show {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-}
-
-
-
-
-
-
 .search-box {
   display: flex;
   align-items: center;
@@ -422,10 +245,21 @@ transform:translate(-50%,-50%);
   border-radius: 6px;
   overflow: hidden;
   background: white;
+  position: relative;
+}
+
+@media (max-width: 599px) {
+  .search-box {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+  }
 }
 
 .search-box input {
   flex: 1;
+  width: 100%;
+  min-width: 0;
   height: 100%;
   padding: 5px 10px;
   border: none;
@@ -443,12 +277,13 @@ transform:translate(-50%,-50%);
   width: 34px;
   height: 100%;
   border: none;
-  border-left: ;
+  border-left: 1px solid #ccc;
   border-radius: 0;
   background: white;
   cursor: pointer;
   font-size: 15px;
   padding: 0;
+  flex-shrink: 0;
   transition: background 0.2s;
 }
 
@@ -456,24 +291,106 @@ transform:translate(-50%,-50%);
   background: #A8E6F0;
 }
 
+/* =======================
+   ANIMATIONS
+======================= */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-in.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =======================
+   FOOTER
+======================= */
+@media (max-width: 599px) {
+  .dolu {
+    background-image: url("https://imgur.com");
+    height: 250px;
+    width: 100%;
+    margin-top: 100px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    border: 1px solid black;
+  }
+
+  footer {
+    line-height: 1;
+    font-size: clamp(15px, 2vw, 30px);
+  }
+
+  .centriran {
+    text-align: center;
+  }
+
+  .dopulnitelno {
+    padding-left: 25px;
+  }
+
+  #WonderSci {
+    margin-bottom: 25px;
+    font-style: italic;
+    font-weight: bold;
+  }
+
+  .maluk {
+    font-size: 10px;
+  }
+}
+
+@media (min-width: 600px) {
+  .dolu {
+    background-image: url("https://imgur.com");
+    height: 340px;
+    width: 100%;
+    margin-top: 100px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    border: 1px solid black;
+  }
+
+  footer {
+    line-height: 1;
+    font-size: clamp(1px, 2vw, 30px);
+  }
+
+  .centriran {
+    text-align: center;
+  }
+
+  .dopulnitelno {
+    padding-left: 90px;
+    font-size: 20px;
+  }
+
+  #WonderSci {
+    padding-top: 15px;
+    margin-bottom: 25px;
+    font-style: italic;
+    font-weight: bold;
+  }
+
+  .maluk {
+    font-size: 15px;
+  }
+}
+
+.dolu2 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+}
+
 .dolu a {
   text-decoration: none;
   color: black;
-}
-
-.heart {
-    height: 33px;
-    width: auto;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-}
-
-@media (max-width: 599px) {
-    .heart,
-    .kolichka,
-    .profil-snimka {
-        width: auto;
-    }
 }
