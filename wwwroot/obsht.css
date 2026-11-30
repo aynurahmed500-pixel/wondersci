@@ -130,16 +130,16 @@ nav {
   .pazaruvane,
   .profil {
     flex: none;
-    width: 45px;
-    height: 45px;
+    width: 42px;
+    height: 42px;
     position: relative;
   }
 
   .heart,
   .kolichka,
   .profil-snimka {
-    height: 45px;
-    width: 45px;
+    height: 42px;
+    width: 42px;
     object-fit: contain;
     position: absolute;
     top: 50%;
