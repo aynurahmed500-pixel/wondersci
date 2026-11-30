@@ -34,7 +34,7 @@ nav {
   .hero {
     height: 360px;
     width: 100%;
-    background-image: url(https://imgur.com);
+    background-image: url(https://i.imgur.com/pfViavJ.png);
     background-size: cover;
     background-position: center;
     position: relative;
@@ -45,7 +45,7 @@ nav {
 
 @media (min-width: 600px) {
   .hero {
-    background-image: url(https://imgur.com);
+    background-image: url(https://i.imgur.com/SbQWOQu.png);
     background-position: center;
     background-size: cover;
     height: 300px;
@@ -130,16 +130,16 @@ nav {
   .pazaruvane,
   .profil {
     flex: none;
-    width: 38px;
-    height: 38px;
+    width: 45px;
+    height: 45px;
     position: relative;
   }
 
   .heart,
   .kolichka,
   .profil-snimka {
-    height: 32px;
-    width: 32px;
+    height: 45px;
+    width: 45px;
     object-fit: contain;
     position: absolute;
     top: 50%;
