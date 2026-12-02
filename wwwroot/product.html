@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Продукт | WonderSci</title>
+    <link rel="icon" type="image/png" href="https://imgur.com">
+    <link rel="stylesheet" href="obsht.css">
+    <link rel="stylesheet" href="produkt.css">
+    <script src="produkt.js" defer></script>
+</head>
+<body>
+    <nav>
+        <div class="top-bar">
+            <div class="menu-icon" onclick="toggleMenu()">☰</div>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Търси в WonderSci..." oninput="searchSite()">
+                <button type="button" onclick="searchSite()">🔍</button>
+            </div>
+            <div id="searchResults"></div>
+            <a href="lyubimi.html">
+                <div class="lyubimi" onclick="surce()">
+                    <img class="heart" src="https://imgur.com" alt="Любими">
+                </div>
+            </a>
+            <a href="kolichka.html">
+                <div class="pazaruvane" onclick="kolichka()">
+                    <img class="kolichka" src="https://imgur.com" alt="Количка">
+                </div>
+            </a>
+            <a href="profil.html">
+                <div class="profil" onclick="ikona()">
+                    <img class="profil-snimka" src="https://imgur.com" alt="Профил">
+                </div>
+            </a>
+        </div>
+        <div class="menu" id="menu">
+            <a href="index.html">Начало</a>
+            <a href="katalog.html" class="active">Каталог</a>
+            <a href="profil.html">Профил</a>
+            <a href="poruchki.html">Поръчки</a>
+            <a href="igri.html">Игри</a>
+            <a href="blog.html">Блог</a>
+            <a href="zanas.html">За нас</a>
+            <a href="contacti.html">Контакти</a>
+        </div>
+    </nav>
+
+    <main class="product-detail-page">
+        <a href="katalog.html" class="back-catalog-link">← Обратно към каталога</a>
+
+        <div id="productLoader" class="loader-box">Зареждане на продукта...</div>
+
+        <section id="productContainer" class="product-card-layout" hidden>
+            <div class="product-visual-box" id="prodVisual">🧪</div>
+
+            <div class="product-info-box">
+                <span class="category-pill" id="prodCategoryBadge">Категория</span>
+                <h1 id="prodTitle">Име на продукта</h1>
+                <div class="product-price" id="prodPrice">0.00 лв.</div>
+                <p class="product-desc" id="prodDesc">Описание...</p>
+
+                <div class="extra-details">
+                    <div class="detail-box">
+                        <h3>📦 Какво включва комплектът?</h3>
+                        <ul id="kitContentsList">
+                            <li>Безопасни лабораторни съдове и пипета</li>
+                            <li>Измерени дози реактиви за многократни опити</li>
+                            <li>Цветно ръководство с QR код към виртуалния симулатор</li>
+                        </ul>
+                    </div>
+                    <div class="detail-box safety-box">
+                        <h3>🛡️ Безопасност и възраст</h3>
+                        <p>Подходящо за деца над 8 години под наблюдение на възрастен. Всички съставки са нетоксични и безопасни за домашна употреба.</p>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button type="button" id="addToCartBtn" class="primary-buy-btn">🛒 Добави в количката</button>
+                    <button type="button" id="addToFavBtn" class="secondary-fav-btn">❤️ В любими</button>
+                    <a href="igri.html" class="sim-game-btn">🎮 Тествай във Виртуалната лаборатория</a>
+                </div>
+                <p id="prodActionStatus" class="status-msg"></p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="dolu">
+        <div class="dolu2">
+            <p class="centriran" id="WonderSci">WONDERSCI<br>„Науката започва с любопитство.“</p>
+            <a href="vuprosi.html"><p class="dopulnitelno">Често задавани въпроси</p></a>
+            <a href="usloviq.html"><p class="dopulnitelno">Общи условия</p></a>
+            <a href="politika.html"><p class="dopulnitelno" id="politika">Политика за поверителност</p></a>
+            <a href="plashtane.html"><p class="dopulnitelno" id="plashtane">Плащане, доставка и връщане</p></a>
+            <p class="centriran maluk">🧪 Научи. Експериментирай. Откривай.</p>
+            <p class="centriran maluk" id="copyright">© 2026 WonderSci <br>Всички права запазени.</p>
+        </div>
+    </footer>
+</body>
+</html>

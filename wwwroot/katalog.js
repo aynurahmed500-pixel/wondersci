@@ -78,7 +78,7 @@ async function loadProductsFromMySQL() {
 
         renderProducts();
     } catch (error) {
-        console.error("Грешка при връзка с MySQL:", error);
+        console.error("Грешка при връзка с базата данни:", error);
     }
 }
 
@@ -136,6 +136,13 @@ function renderProducts() {
     visibleProducts.forEach(product => {
         const card = document.createElement("article");
         card.className = "product-card";
+        card.style.cursor = "pointer";
+
+        // При клик върху картата (освен върху бутоните) отваряме produkt.html?id=...
+        card.addEventListener("click", (e) => {
+            if (e.target.closest("button")) return;
+            window.location.href = `produkt.html?id=${encodeURIComponent(product.id)}`;
+        });
 
         const imageBox = document.createElement("div");
         imageBox.className = "product-image";
@@ -166,7 +173,8 @@ function renderProducts() {
             isFavorite ? "Премахни от любими" : "Добави в любими"
         );
 
-        favoriteButton.addEventListener("click", () => {
+        favoriteButton.addEventListener("click", (e) => {
+            e.stopPropagation();
             favorites = getStorageData("wondersci_favorites");
             const exists = favorites.some(item => String(item.id) === String(product.id));
 
@@ -206,7 +214,8 @@ function renderProducts() {
         addButton.className = "add-to-cart";
         addButton.textContent = "🛒 Добави";
 
-        addButton.addEventListener("click", () => {
+        addButton.addEventListener("click", (e) => {
+            e.stopPropagation();
             cart = getStorageData("wondersci_cart");
             const existingProduct = cart.find(item => String(item.id) === String(product.id));
 
@@ -222,11 +231,11 @@ function renderProducts() {
                 });
             }
             localStorage.setItem("wondersci_cart", JSON.stringify(cart));
-fetch("/api/outcomes", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ eventName: "product_added_to_cart", metadata: product.name })
-}).catch(() => {});
+            fetch("/api/outcomes", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ eventName: "product_added_to_cart", metadata: product.name })
+            }).catch(() => {});
 
             addButton.textContent = "✓ Добавен";
             window.setTimeout(() => {
@@ -243,14 +252,8 @@ fetch("/api/outcomes", {
 categoryButtons.forEach(button => {
     button.addEventListener("click", () => {
         selectedCategory = button.dataset.category;
-
-        categoryButtons.forEach(categoryButton => {
-            categoryButton.classList.toggle(
-                "active",
-                categoryButton === button
-            );
-        });
-
+        categoryButtons.forEach(btn => btn.classList.remove("active"));
+        button.classList.add("active");
         renderProducts();
     });
 });
@@ -265,19 +268,17 @@ if (sortProducts) {
 
 if (resetFilters) {
     resetFilters.addEventListener("click", () => {
+        selectedCategory = "all";
         if (productSearch) productSearch.value = "";
         if (sortProducts) sortProducts.value = "default";
-        selectedCategory = "all";
-
-        categoryButtons.forEach(button => {
-            button.classList.toggle("active", button.dataset.category === "all");
+        categoryButtons.forEach(btn => {
+            btn.classList.toggle("active", btn.dataset.category === "all");
         });
-
         renderProducts();
     });
 }
 
-loadProductsFromMySQL();
+document.addEventListener("DOMContentLoaded", loadProductsFromMySQL);
 
 function kolichka() {
     window.location.href = "kolichka.html";
@@ -285,4 +286,8 @@ function kolichka() {
 
 function surce() {
     window.location.href = "lyubimi.html";
+}
+
+function ikona() {
+    window.location.href = "profil.html";
 }

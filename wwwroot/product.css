@@ -1,0 +1,169 @@
+.product-detail-page {
+  max-width: 1080px;
+  margin: 24px auto 56px;
+  padding: 0 16px;
+}
+
+.back-catalog-link {
+  display: inline-block;
+  margin-bottom: 18px;
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.loader-box {
+  text-align: center;
+  padding: 48px;
+  font-size: 1.15rem;
+  color: #64748b;
+}
+
+.product-card-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 32px;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 32px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+.product-visual-box {
+  background: linear-gradient(135deg, #eff6ff, #f5f3ff);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 7rem;
+  min-height: 320px;
+  overflow: hidden;
+}
+
+.product-visual-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.category-pill {
+  display: inline-block;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 4px 12px;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+
+.product-info-box h1 {
+  margin: 10px 0 8px;
+  font-size: 2rem;
+  color: #0f172a;
+}
+
+.product-price {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #2563eb;
+  margin-bottom: 14px;
+}
+
+.product-desc {
+  color: #475569;
+  line-height: 1.65;
+  font-size: 1.05rem;
+  margin-bottom: 20px;
+}
+
+.extra-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.detail-box {
+  background: #f8fafc;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+}
+
+.detail-box h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  color: #1e293b;
+}
+
+.detail-box ul {
+  margin: 0;
+  padding-left: 20px;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.safety-box {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+}
+
+.safety-box p {
+  margin: 0;
+  color: #166534;
+  font-size: 0.92rem;
+}
+
+.action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.primary-buy-btn {
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.secondary-fav-btn {
+  background: #ffffff;
+  color: #e11d48;
+  border: 1.5px solid #e11d48;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sim-game-btn {
+  display: inline-flex;
+  align-items: center;
+  background: linear-gradient(135deg, #7c3aed, #2563eb);
+  color: #ffffff;
+  text-decoration: none;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+.status-msg {
+  margin-top: 12px;
+  font-weight: 600;
+  color: #16a34a;
+}
+
+@media (max-width: 768px) {
+  .product-card-layout {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+}
