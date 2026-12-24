@@ -16,3 +16,119 @@
 }
 
   
+.blog-page {
+    max-width: 1080px;
+    margin: 28px auto 56px;
+    padding: 0 16px;
+}
+
+.blog-header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.blog-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+#blogSearch {
+    flex: 1 1 220px;
+    padding: 10px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 1rem;
+}
+
+.blog-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.blog-cat-btn {
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.blog-cat-btn.active {
+    background: #2563eb;
+    color: #ffffff;
+    border-color: #2563eb;
+}
+
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 20px;
+}
+
+.blog-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+}
+
+.blog-card-visual {
+    font-size: 3rem;
+    background: linear-gradient(135deg, #eff6ff, #f5f3ff);
+    border-radius: 12px;
+    text-align: center;
+    padding: 24px;
+    margin-bottom: 14px;
+}
+
+.blog-badge {
+    display: inline-block;
+    background: #dbeafe;
+    color: #1d4ed8;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+}
+
+.blog-article {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 28px;
+    line-height: 1.7;
+}
+
+.blog-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.blog-btn-primary,
+.blog-btn-secondary {
+    display: inline-block;
+    padding: 12px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.blog-btn-primary {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.blog-btn-secondary {
+    background: #f1f5f9;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+}
