@@ -640,8 +640,10 @@ app.MapMethods("/health", new[] { "GET", "HEAD" }, () => Results.Ok("ok"));
 
 app.UseStatusCodePages(async statusContext =>
 {
+    var path = statusContext.HttpContext.Request.Path;
     if (statusContext.HttpContext.Response.StatusCode == 404 &&
-        !statusContext.HttpContext.Request.Path.StartsWithSegments("/api"))
+        !path.StartsWithSegments("/api") &&
+        !path.Equals("/404.html", StringComparison.OrdinalIgnoreCase))
     {
         statusContext.HttpContext.Response.Redirect("/404.html");
     }
