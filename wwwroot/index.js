@@ -144,3 +144,59 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 2500);
 });
 
+
+
+document.addEventListener("DOMContentLoaded", () => {
+    if (sessionStorage.getItem("wondersci_cf_verified") === "true") return;
+
+    const SITE_KEY = "0x4AAAAAAG_jodn7U4DUxOM8";
+
+    const gate = document.createElement("div");
+    gate.id = "cfGateOverlay";
+    gate.style.cssText = `
+        position: fixed; inset: 0; background: #0f172a;
+        display: flex; align-items: center; justify-content: center;
+        z-index: 99999; padding: 16px;
+    `;
+    gate.innerHTML = `
+        <div style="background: #ffffff; max-width: 390px; width: 100%; border-radius: 18px; padding: 28px 22px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.4);">
+            <h2 style="margin: 0 0 8px; color: #0f172a; font-size: 1.3rem;">Проверка за сигурност</h2>
+            <p style="margin: 0 0 18px; color: #475569; font-size: 0.92rem;">Потвърди, че не си бот, за да влезеш в WonderSci.</p>
+            <div id="cfTurnstileBox" style="display: flex; justify-content: center; min-height: 65px;"></div>
+            <p id="cfGateStatus" style="margin: 12px 0 0; font-size: 0.85rem; color: #dc2626;"></p>
+        </div>
+    `;
+    document.body.appendChild(gate);
+
+    window.onWonderSciTurnstileLoad = () => {
+        window.turnstile.render("#cfTurnstileBox", {
+            sitekey: SITE_KEY,
+            theme: "light",
+            callback: async (token) => {
+                const status = document.getElementById("cfGateStatus");
+                try {
+                    const res = await fetch("/api/verify-turnstile", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ token })
+                    });
+                    if (res.ok) {
+                        sessionStorage.setItem("wondersci_cf_verified", "true");
+                        gate.remove();
+                    } else {
+                        status.textContent = "Неуспешна проверка. Презареди страницата.";
+                    }
+                } catch {
+                    status.textContent = "Грешка при връзка със сървъра.";
+                }
+            }
+        });
+    };
+
+    const script = document.createElement("script");
+    script.src = "https" + "://challenges.cloudflare" + ".com/turnstile/v0/api.js?render=explicit&onload=onWonderSciTurnstileLoad";
+    script.async = true;
+    script.defer = true;
+    document.head.appendChild(script);
+});
+

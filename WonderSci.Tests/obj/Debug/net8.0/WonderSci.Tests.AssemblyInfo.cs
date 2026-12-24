@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("WonderSci.Tests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+48476100b0934736332b9cba3cc39be740a56031")]
 [assembly: System.Reflection.AssemblyProductAttribute("WonderSci.Tests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("WonderSci.Tests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

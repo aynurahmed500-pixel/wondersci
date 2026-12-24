@@ -582,6 +582,35 @@ app.MapPost("/api/newsletter/send", async (NewsletterBroadcastRequest req) =>
     return Results.Ok(new { message = $"Бюлетинът беше изпратен успешно до {sentCount} абонати!" });
 });
 
+app.MapPost("/api/verify-turnstile", async (TurnstileVerifyRequest req) =>
+{
+    if (string.IsNullOrWhiteSpace(req.Token))
+        return Results.BadRequest(new { success = false, message = "Липсва токен за проверка." });
+
+    string secret = Environment.GetEnvironmentVariable("TURNSTILE_SECRET_KEY") ?? "";
+    if (string.IsNullOrWhiteSpace(secret))
+        return Results.BadRequest(new { success = false, message = "Липсва TURNSTILE_SECRET_KEY на сървъра." });
+
+    using var http = new HttpClient();
+    var form = new FormUrlEncodedContent(new[]
+    {
+        new KeyValuePair<string, string>("secret", secret),
+        new KeyValuePair<string, string>("response", req.Token)
+    });
+
+    string verifyUrl = "https" + "://challenges.cloudflare" + ".com/turnstile/v0/siteverify";
+    var response = await http.PostAsync(verifyUrl, form);
+    var json = await response.Content.ReadAsStringAsync();
+
+    using var doc = System.Text.Json.JsonDocument.Parse(json);
+    bool success = doc.RootElement.TryGetProperty("success", out var prop) && prop.GetBoolean();
+
+    return success
+        ? Results.Ok(new { success = true })
+        : Results.BadRequest(new { success = false, message = "Проверката не премина. Опитай отново." });
+});
+
+
 app.Run();
 
 record ProductCreateRequest(string Name, string Description, decimal Price, string Image, string Category);
@@ -597,5 +626,8 @@ record ContactMessageRequest(string Name, string Email, string Message);
 
 record NewsletterSubRequest(string Email);
 record NewsletterBroadcastRequest(string Subject, string Content);
+
+record TurnstileVerifyRequest(string Token);
+
 
 public partial class Program { }
