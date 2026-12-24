@@ -1,9 +1,34 @@
+using Microsoft.AspNetCore.RateLimiting;
 #nullable enable
 
 using Microsoft.Data.Sqlite;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    options.AddFixedWindowLimiter("forms", limiter =>
+    {
+        limiter.PermitLimit = 10;
+        limiter.Window = TimeSpan.FromMinutes(1);
+        limiter.QueueLimit = 0;
+    });
+});
+
+
 var app = builder.Build();
+app.UseRateLimiter();
+
+app.Use(async (context, next) =>
+{
+    context.Response.Headers["X-Content-Type-Options"] = "nosniff";
+    context.Response.Headers["X-Frame-Options"] = "SAMEORIGIN";
+    context.Response.Headers["Referrer-Policy"] = "strict-origin-when-cross-origin";
+    context.Response.Headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=(self)";
+    await next();
+});
+
 
 app.UseDefaultFiles();
 app.UseStaticFiles();
@@ -470,7 +495,7 @@ app.MapPost("/api/contact", async (ContactMessageRequest msg) =>
     }
 
     return Results.Ok(new { message = "Съобщението е изпратено успешно!" });
-});
+}).RequireRateLimiting("forms");
 
 app.MapGet("/api/contact", async () =>
 {
@@ -537,7 +562,7 @@ app.MapPost("/api/newsletter/subscribe", async (NewsletterSubRequest req) =>
     catch { }
 
     return Results.Ok(new { message = "Успешен абонамент! Провери пощата си за приветстващо писмо." });
-});
+}).RequireRateLimiting("forms");
 
 // 2. Изпращане на бюлетин до всички абонати от облака на Brevo
 app.MapPost("/api/newsletter/send", async (NewsletterBroadcastRequest req) =>
@@ -580,7 +605,7 @@ app.MapPost("/api/newsletter/send", async (NewsletterBroadcastRequest req) =>
     }
 
     return Results.Ok(new { message = $"Бюлетинът беше изпратен успешно до {sentCount} абонати!" });
-});
+}).RequireRateLimiting("forms");
 
 app.MapPost("/api/verify-turnstile", async (TurnstileVerifyRequest req) =>
 {
@@ -608,10 +633,19 @@ app.MapPost("/api/verify-turnstile", async (TurnstileVerifyRequest req) =>
     return success
         ? Results.Ok(new { success = true })
         : Results.BadRequest(new { success = false, message = "Проверката не премина. Опитай отново." });
-});
+}).RequireRateLimiting("forms");
 
 app.MapMethods("/health", new[] { "GET", "HEAD" }, () => Results.Ok("ok"));
 
+
+app.UseStatusCodePages(async statusContext =>
+{
+    if (statusContext.HttpContext.Response.StatusCode == 404 &&
+        !statusContext.HttpContext.Request.Path.StartsWithSegments("/api"))
+    {
+        statusContext.HttpContext.Response.Redirect("/404.html");
+    }
+});
 
 
 app.Run();
