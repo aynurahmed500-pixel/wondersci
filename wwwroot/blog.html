@@ -50,34 +50,31 @@
     </nav>
     <header class="hero">
     </header>
-      <p class="fade-in">iwushus isjbsus sunsbaj iwnzhiaj uwinsuai iwnshians jajbsja</p>
-      <p class="fade-in">iwushus isjbsus sunsbaj iwnzhiaj uwinsuai iwnshians jajbsja</p>
-      <p class="fade-in">iwushus isjbsus sunsbaj iwnzhiaj uwinsuai iwnshians jajbsja</p>
-      <p class="fade-in">iwushus isjbsus sunsbaj iwnzhiaj uwinsuai iwnshians jajbsja</p>
-      <p class="fade-in">iwushus isjbsus sunsbaj iwnzhiaj uwinsuai iwnshians jajbsja</p>
-      <p class="fade-in">iwushus isjbsus sunsbaj iwnzhiaj uwinsuai iwnshians jajbsja</p>
-      <p class="fade-in">iwushus isjbsus sunsbaj iwnzhiaj uwinsuai iwnshians jajbsja</p>
-      <p class="fade-in">iwushus isjbsus sunsbaj iwnzhiaj uwinsuai iwnshians jajbsja</p>
-      <p class="fade-in">iwushus isjbsus sunsbaj iwnzhiaj uwinsuai iwnshians jajbsja</p>
-      <p class="fade-in">iwushus isjbsus sunsbaj iwnzhiaj uwinsuai iwnshians jajbsja</p>
-      <p class="fade-in">iwushus isjbsus sunsbaj iwnzhiaj uwinsuai iwnshians jajbsja</p>
-      <p class="fade-in">iwushus isjbsus sunsbaj iwnzhiaj uwinsuai iwnshians jajbsja</p>
-      <p class="fade-in">iwushus isjbsus sunsbaj iwnzhiaj uwinsuai iwnshians jajbsja</p>
-      <p class="fade-in">iwushus isjbsus sunsbaj iwnzhiaj uwinsuai iwnshians jajbsja</p>
-      <p class="fade-in">iwushus isjbsus sunsbaj iwnzhiaj uwinsuai iwnshians jajbsja</p>
-      <p class="fade-in">iwushus isjbsus sunsbaj iwnzhiaj uwinsuai iwnshians jajbsja</p>
-      <p class="fade-in">iwushus isjbsus sunsbaj iwnzhiaj uwinsuai iwnshians jajbsja</p>
-      <p class="fade-in">iwushus isjbsus sunsbaj iwnzhiaj uwinsuai iwnshians jajbsja</p>
-      <p class="fade-in">iwushus isjbsus sunsbaj iwnzhiaj uwinsuai iwnshians jajbsja</p>
-      <p class="fade-in">iwushus isjbsus sunsbaj iwnzhiaj uwinsuai iwnshians jajbsja</p>
-      <p class="fade-in">iwushus isjbsus sunsbaj iwnzhiaj uwinsuai iwnshians jajbsja</p>
-      <p class="fade-in">iwushus isjbsus sunsbaj iwnzhiaj uwinsuai iwnshians jajbsja</p>
-      <p class="fade-in">iwushus isjbsus sunsbaj iwnzhiaj uwinsuai iwnshians jajbsja</p>
-      <p class="fade-in">iwushus isjbsus sunsbaj iwnzhiaj uwinsuai iwnshians jajbsja</p>
-      <p class="fade-in">iwushus isjbsus sunsbaj iwnzhiaj uwinsuai iwnshians jajbsja</p>
-      <p class="fade-in">iwushus isjbsus sunsbaj iwnzhiaj uwinsuai iwnshians jajbsja</p>
-      <p class="fade-in">iwushus isjbsus sunsbaj iwnzhiaj uwinsuai iwnshians jajbsja</p>
-      <p class="fade-in">iwushus isjbsus sunsbaj iwnzhiaj uwinsuai iwnshians jajbsja</p>
+
+
+<main class="blog-page">
+    <header class="blog-header">
+        <h1 class="fade-in">Блогът на WonderSci</h1>
+        <p class="fade-in">Избери тема или потърси статия и кликни върху картата, за да я прочетеш цялата.</p>
+    </header>
+
+    <section class="blog-controls fade-in">
+        <input type="text" id="blogSearch" placeholder="Търси статия...">
+        <div class="blog-categories">
+            <button type="button" class="blog-cat-btn active" data-category="all">Всички</button>
+            <button type="button" class="blog-cat-btn" data-category="chemistry">Химия</button>
+            <button type="button" class="blog-cat-btn" data-category="crystals">Кристали</button>
+            <button type="button" class="blog-cat-btn" data-category="physics">Физика</button>
+        </div>
+        <span id="blogCount"></span>
+    </section>
+
+    <section id="blogGrid" class="blog-grid"></section>
+    <p id="noBlogPosts" hidden>Няма намерени статии по това търсене.</p>
+</main>
+
+
+     
 
      <footer class="dolu">
 <div class="dolu2">
@@ -99,7 +96,8 @@
 <p class="centriran maluk" id="©">© 2026 WonderSci
 </br>Всички права запазени.</p>
 </div>
-    </footer>        
-    <script src="index.js"></script>
+    </footer>      
+    <script src="blog-data.js"></script>
+    <script src="blog.js"></script>
 </body>
 </html>
