@@ -610,6 +610,9 @@ app.MapPost("/api/verify-turnstile", async (TurnstileVerifyRequest req) =>
         : Results.BadRequest(new { success = false, message = "Проверката не премина. Опитай отново." });
 });
 
+app.MapMethods("/health", new[] { "GET", "HEAD" }, () => Results.Ok("ok"));
+
+
 
 app.Run();
 
