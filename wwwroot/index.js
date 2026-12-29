@@ -200,3 +200,16 @@ document.addEventListener("DOMContentLoaded", () => {
     document.head.appendChild(script);
 });
 
+// Регистрация на PWA (Web App Manifest + Service Worker)
+if (!document.querySelector('link[rel="manifest"]')) {
+    const manifestLink = document.createElement("link");
+    manifestLink.rel = "manifest";
+    manifestLink.href = "/manifest.json";
+    document.head.appendChild(manifestLink);
+}
+
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/sw.js").catch(() => {});
+    });
+}
