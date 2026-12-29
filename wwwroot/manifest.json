@@ -1,4 +1,5 @@
 {
+  "id": "/index.html",
   "name": "WonderSci — Научни комплекти и експерименти",
   "short_name": "WonderSci",
   "description": "Образователни научни комплекти, статии и интерактивни опити.",
@@ -9,14 +10,16 @@
   "lang": "bg",
   "icons": [
     {
-      "src": "https://imgur.com",
+      "src": "/icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "https://imgur.com",
+      "src": "/icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
