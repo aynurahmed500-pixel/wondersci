@@ -392,3 +392,48 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 });
+
+
+document.addEventListener("DOMContentLoaded", () => {
+    const container = document.getElementById("googleSignInBtn");
+    if (!container) return;
+
+    const GOOGLE_CLIENT_ID = "1008984756923-9p9t7kj3g4tblov54uvc3jphhe0egnjh.apps.googleusercontent.com";
+
+    const script = document.createElement("script");
+    script.src = "https" + "://accounts.google" + ".com/gsi/client";
+    script.async = true;
+    script.defer = true;
+    script.onload = () => {
+        if (!window.google?.accounts?.id) return;
+        window.google.accounts.id.initialize({
+            client_id: GOOGLE_CLIENT_ID,
+            callback: async (response) => {
+                const msg = document.getElementById("authMessage");
+                try {
+                    const res = await fetch("/api/auth/google", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ credential: response.credential })
+                    });
+                    const data = await res.json();
+                    if (!res.ok) {
+                        if (msg) msg.textContent = data.message || "Неуспешен вход с Google.";
+                        return;
+                    }
+                    localStorage.setItem("wondersci_user", JSON.stringify(data));
+                    window.location.reload();
+                } catch {
+                    if (msg) msg.textContent = "Грешка при връзка със сървъра.";
+                }
+            }
+        });
+        window.google.accounts.id.renderButton(container, {
+            theme: "outline",
+            size: "large",
+            text: "continue_with",
+            locale: "bg"
+        });
+    };
+    document.head.appendChild(script);
+});

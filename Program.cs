@@ -650,6 +650,47 @@ app.UseStatusCodePages(async statusContext =>
 });
 
 
+app.MapPost("/api/auth/google", async (GoogleAuthRequest req) =>
+{
+    if (string.IsNullOrWhiteSpace(req.Credential))
+        return Results.BadRequest(new { message = "Липсва Google токен." });
+
+    string expectedClientId = Environment.GetEnvironmentVariable("GOOGLE_CLIENT_ID") ?? "";
+    if (string.IsNullOrWhiteSpace(expectedClientId))
+        return Results.BadRequest(new { message = "Липсва GOOGLE_CLIENT_ID на сървъра." });
+
+    using var http = new HttpClient();
+    string verifyUrl = "https" + "://www.googleapis" + ".com/oauth2/v3/tokeninfo?id_token=" + Uri.EscapeDataString(req.Credential);
+    var res = await http.GetAsync(verifyUrl);
+    if (!res.IsSuccessStatusCode)
+        return Results.BadRequest(new { message = "Невалиден Google токен." });
+
+    var json = await res.Content.ReadAsStringAsync();
+    using var doc = System.Text.Json.JsonDocument.Parse(json);
+    var root = doc.RootElement;
+
+    string aud = root.TryGetProperty("aud", out var audProp) ? (audProp.GetString() ?? "") : "";
+    bool emailVerified = root.TryGetProperty("email_verified", out var verProp) &&
+        (verProp.ValueKind == System.Text.Json.JsonValueKind.True || verProp.GetString() == "true");
+
+    if (aud != expectedClientId || !emailVerified)
+        return Results.BadRequest(new { message = "Профилът не може да бъде потвърден." });
+
+    string email = (root.TryGetProperty("email", out var em) ? em.GetString() ?? "" : "").Trim().ToLower();
+    string firstName = root.TryGetProperty("given_name", out var gn) ? gn.GetString() ?? "" : "";
+    string lastName = root.TryGetProperty("family_name", out var fn) ? fn.GetString() ?? "" : "";
+    string googleSub = root.TryGetProperty("sub", out var sub) ? sub.GetString() ?? "" : "";
+
+    return Results.Ok(new
+    {
+        email,
+        firstName,
+        lastName,
+        googleId = googleSub,
+        role = "user"
+    });
+});
+
 app.Run();
 
 record ProductCreateRequest(string Name, string Description, decimal Price, string Image, string Category);
@@ -670,3 +711,4 @@ record TurnstileVerifyRequest(string Token);
 
 
 public partial class Program { }
+record GoogleAuthRequest(string Credential);
