@@ -29,6 +29,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!post || !container) return;
 
     document.title = `${post.title} | WonderSci`;
+    injectArticleJsonLd(post);
 
     const badge = document.createElement("span");
     badge.className = "blog-badge fade-in";
@@ -62,3 +63,27 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     container.querySelectorAll(".fade-in").forEach(el => observer.observe(el));
 });
+
+
+function injectArticleJsonLd(post) {
+    const old = document.getElementById("wondersci-jsonld");
+    if (old) old.remove();
+
+    const data = {
+        "@context": "https" + "://schema" + ".org",
+        "@type": "Article",
+        headline: post.title,
+        description: post.excerpt,
+        articleSection: post.categoryName,
+        inLanguage: "bg",
+        author: { "@type": "Organization", name: "WonderSci" },
+        publisher: { "@type": "Organization", name: "WonderSci" },
+        mainEntityOfPage: window.location.href
+    };
+
+    const script = document.createElement("script");
+    script.id = "wondersci-jsonld";
+    script.type = "application/ld+json";
+    script.textContent = JSON.stringify(data);
+    document.head.appendChild(script);
+}

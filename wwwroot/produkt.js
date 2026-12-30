@@ -108,3 +108,38 @@ document.addEventListener("DOMContentLoaded", async () => {
         loader.textContent = "Грешка при зареждане на данните от сървъра.";
     }
 });
+
+function injectProductJsonLd(product) {
+    const old = document.getElementById("wondersci-jsonld");
+    if (old) old.remove();
+
+    const data = {
+        "@context": "https" + "://schema" + ".org",
+        "@type": "Product",
+        name: product.name,
+        description: product.description,
+        category: product.categoryName,
+        brand: {
+            "@type": "Brand",
+            name: "WonderSci"
+        },
+        url: window.location.href,
+        offers: {
+            "@type": "Offer",
+            price: Number(product.price).toFixed(2),
+            priceCurrency: "EUR",
+            availability: "https" + "://schema" + ".org/InStock",
+            url: window.location.href
+        }
+    };
+
+    if (product.image && product.image.startsWith("http")) {
+        data.image = product.image;
+    }
+
+    const script = document.createElement("script");
+    script.id = "wondersci-jsonld";
+    script.type = "application/ld+json";
+    script.textContent = JSON.stringify(data);
+    document.head.appendChild(script);
+}
